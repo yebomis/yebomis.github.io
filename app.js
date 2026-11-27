@@ -239,12 +239,12 @@ const detailData = {
     ],
   },
   "youth-safety": {
-    eyebrow: "AI Safety Institute (AISI), Republic of Korea · Sep 2026–Present",
+    eyebrow: "AI Safety Institute (AISI), Republic of Korea · Completed Nov 2026",
     title: "Youth AI Safety Evaluation Benchmark",
-    summary: "Develops a Korean-language benchmark for assessing risks in adolescents' use of AI chatbots and companion AI.",
+    summary: "A completed 716-item Korean benchmark with full-model evaluation and an 11,070-conversation relational-AI pilot.",
     role: "International benchmark review, localization of public evaluation data, and expert-validation support.",
-    methods: "Benchmark review; Korean localization; risk taxonomy development; expert validation.",
-    finding: "Creates an evaluation foundation that reflects Korean language and youth-use contexts.",
+    methods: "Benchmark design; Korean localization; multi-turn evaluation; judge-disagreement analysis; relational-AI pilot.",
+    finding: "Multi-turn risk increased consistently, while two judge models produced materially different absolute estimates.",
     page: "research/youth-ai-safety.html",
   },
   "always-on-ai": {
@@ -254,6 +254,7 @@ const detailData = {
     role: "Researcher contributing to human-centered questions around proactive support and cognition.",
     methods: "Research framework and study details will be added as the project advances.",
     finding: "Focuses on balancing useful intervention with human agency and cognitive needs.",
+    page: "research/always-on-ai.html",
   },
   "child-story": {
     eyebrow: "Seoul RISE research project · 2026–2027",
@@ -262,6 +263,7 @@ const detailData = {
     role: "Contributes to ontology design, age-adaptive language, multimodal prototyping, workshop operation, and child-centered field evaluation.",
     methods: "Developmental ontology; age-adaptive language; multimodal prototyping; child-centered evaluation.",
     finding: "Connects generative storytelling to age-appropriate learning and situated creative play, with children and caregivers participating in live sessions.",
+    page: "research/semantic-storification-framework.html",
     image: "assets/detail/rise/architecture.png",
     gallery: [
       "assets/project-child-story-reading.jpg",
@@ -329,12 +331,12 @@ Object.assign(detailData, window.projectDetails || {});
 
 const publicationGroups = [
   {
-    label: "Posters & Conference Proceedings",
-    ids: ["pub-sss", "pub-phodong", "pub-on-the-desk", "pub-benevolence", "pub-goodbye", "pub-exploitation"],
+    label: "Published Conference Work",
+    ids: ["pub-sss", "pub-phodong", "pub-benevolence", "pub-goodbye", "pub-exploitation"],
   },
   {
     label: "In Submission",
-    ids: ["pub-ai-cooperation", "pub-goodbyes-matter", "pub-proactive-profile", "pub-homophily", "pub-chatbots"],
+    ids: ["pub-on-the-desk", "pub-ai-cooperation", "pub-goodbyes-matter", "pub-proactive-profile", "pub-homophily", "pub-chatbots"],
   },
   {
     label: "Manuscripts in Preparation",
@@ -916,19 +918,27 @@ document.querySelectorAll("[data-detail-open]").forEach((trigger) => {
 document.querySelectorAll("[data-detail-card]").forEach((card) => {
   const key = card.dataset.detailCard;
   const title = detailData[key]?.title || "research detail";
-  card.tabIndex = 0;
-  card.setAttribute("aria-label", `View details: ${title}`);
+  const detail = detailData[key];
+  const existingHint = card.querySelector(".card-detail-hint");
+  const action = detail?.page ? document.createElement("a") : document.createElement("button");
 
-  card.addEventListener("click", (event) => {
-    if (event.target.closest("a, button")) return;
-    openDetail(key, card.dataset.researchNode);
-  });
+  action.className = card.matches(".publication-list article") ? "card-detail-action" : "card-detail-hint";
+  action.textContent = existingHint?.textContent?.replace(/\s*→\s*$/, "") || "View details";
+  action.setAttribute("aria-label", `View details: ${title}`);
 
-  card.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    openDetail(key, card.dataset.researchNode);
-  });
+  if (detail?.page) {
+    action.href = `${detail.page}${card.dataset.researchNode ? `#${card.dataset.researchNode}` : ""}`;
+  } else {
+    action.type = "button";
+    action.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openDetail(key, card.dataset.researchNode);
+    });
+  }
+
+  if (existingHint) existingHint.replaceWith(action);
+  else card.querySelector(".pub-copy, :scope > div:last-child")?.append(action);
+
 });
 
 document.addEventListener("click", (event) => {

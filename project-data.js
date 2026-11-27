@@ -362,6 +362,7 @@ window.projectDetails = {
     methods: "Proactive interaction design; context-aware prompt generation; profile granularity; experimental evaluation; curiosity and epistemic-agency measures.",
     finding: "The project treats proactivity as a calibrated human–AI relationship: what the system knows, when it intervenes, and how people retain authorship must be designed together.",
     image: "assets/detail/alwayson/thumbnail.png",
+    page: "research/always-on-ai.html",
     caseStudy: {
       meta: ["2026–2029", "Government-funded R&D", "National Research Foundation of Korea", "Funded by the Ministry of Science and ICT"],
       map: [
@@ -462,6 +463,7 @@ window.projectDetails = {
     methods: "Object semantics; development-aware prompt policy; structured model review; evidence checks; bounded local repair; versioned caregiver feedback.",
     finding: "The framework makes object use and narrative complexity inspectable while treating developmental effects as an evaluation target—not an unverified claim.",
     image: "assets/detail/rise/architecture.png",
+    page: "research/semantic-storification-framework.html",
     caseStudy: {
       meta: ["Seoul RISE", "Semantic Storification Framework", "iOS + server pipeline", "21 code checks + 5 integration scenarios"],
       map: [
