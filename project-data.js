@@ -92,13 +92,13 @@ window.projectDetails = {
   nhis: {
     eyebrow: "Public-sector research · National Health Insurance Service",
     title: "Media & Social Media Issue Analysis on National Health Insurance",
-    summary: "A Q3 2023 media-big-data study for the National Health Insurance Service, tracing emerging issues across mass media and social discussion and translating 151,150 collected records into interpretable public-communication insight.",
+    summary: "A July–September 2023 media-big-data study for the National Health Insurance Service, tracing emerging issues across mass media and social discussion and translating 151,150 collected records into interpretable public-communication insight.",
     role: "Research assistant contributing to multi-channel collection, Korean-text preprocessing, topic modeling, sentiment and network analysis, interpretation, and report development.",
     methods: "17,041 news articles; 134,109 social comments; crawling, BIG Kinds, and APIs; Korean NLP; topic modeling; sentiment analysis; text-network analysis.",
     finding: "The analysis connected major topics, positive and negative discussion patterns, and network relationships to the policy context surrounding national health insurance and long-term care.",
     image: "assets/detail/nhis/thumbnail.png",
     caseStudy: {
-      meta: ["Q3 2023", "NHIS client project", "17,041 news articles", "134,109 comments"],
+      meta: ["July–September 2023", "NHIS client project", "17,041 news articles", "134,109 comments"],
       map: [
         { label: "Need", title: "See public issues before they harden" },
         { label: "Collect", title: "Build a repeatable media corpus" },
@@ -131,7 +131,7 @@ window.projectDetails = {
             "Mass-media coverage included five broadcasters, 11 national dailies, eight economic dailies, 28 regional dailies, 13 health and medical outlets, two specialist publications, and 30 official news YouTube channels. Social discussion included YouTube and Naver News comments from 30 media organizations.",
             "Nine keyword groups captured three institutional topics and their common variants: National Health Insurance, Long-Term Care Insurance, and the National Health Insurance Service. Crawling, BIG Kinds, and APIs produced 17,041 mass-media articles and 134,109 social-media comments before cleaning.",
           ],
-          visual: { kicker: "Q3 2023 corpus", title: "A multi-channel issue dataset", items: ["17,041 mass-media articles", "134,109 YouTube and Naver comments", "67 press and specialist outlets", "30 official news YouTube channels"] },
+          visual: { kicker: "July–September 2023 corpus", title: "A multi-channel issue dataset", items: ["17,041 mass-media articles", "134,109 YouTube and Naver comments", "67 press and specialist outlets", "30 official news YouTube channels"] },
           caption: "The same keyword logic linked institutional coverage and the public discussion surrounding it.",
         },
         {
