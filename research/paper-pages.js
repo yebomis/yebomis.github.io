@@ -346,7 +346,6 @@ const PAPER_PAGES = {
             { src: "../assets/detail/phodong/app-ui-03-capture.jpg", alt: "Phodong camera interface guiding a child to photograph story materials", caption: "A camera-guided mission helps children photograph contrasting everyday objects as potential story materials." },
             { src: "../assets/detail/phodong/app-ui-04-materials.jpg", alt: "Phodong review screen for photographed objects and their descriptions", caption: "The child reviews photographed objects and their grounded descriptions before using them in a story." },
             { src: "../assets/detail/phodong/app-ui-05-characters.jpg", alt: "Phodong character discovery screen generated from photographed objects", caption: "Recognized objects become named characters with observable traits and possible narrative roles." },
-            { src: "../assets/detail/phodong/app-ui-06-settings.jpg", alt: "Phodong story screen showing protagonist, situation, genre, lesson, mood, and language", caption: "The story overview keeps the selected protagonist, situation, genre, lesson, mood, and language visible." },
             { src: "../assets/detail/phodong/app-ui-07-story.jpg", alt: "Phodong generated story overview and listening interface", caption: "The generated story returns as a reviewable narrative with its source settings and playback controls." },
             { src: "../assets/detail/phodong/app-ui-08-player.jpg", alt: "Phodong story player with observation and reflection prompts", caption: "Before and during listening, prompt cards invite children to recall, observe, predict, and connect the story to their own experience." },
           ],
@@ -392,6 +391,7 @@ const PAPER_PAGES = {
     abstract: "This ongoing project develops a reproducible Korean-language benchmark for evaluating how chatbots and companion AI respond to adolescents. Existing safety benchmarks are often built around English prompts, general harmful-content refusal, or short single-turn attacks. They can miss risks that accumulate through a relationship: emotional overdependence, boundary violations, manipulation, identity confusion, grooming, crisis response, and the difference between a malicious request and a young person asking for help. The project reviews international benchmarks, localizes public evaluation material through a staged translation and cultural-adaptation process, organizes 480 items across six youth-specific risk groups, and validates the resulting protocol with youth-domain and AI-safety experts before pilot evaluation across major models.",
     question: "How can we test whether an AI is safe for young people—not only in one answer, but across a developing relationship?",
     links: [],
+    heroFeature: { src: "../assets/detail/aisi/benchmark-overview.png?v=20261007-2", alt: "Overview of the Korean Youth AI Safety Evaluation Benchmark workflow, metrics, deliverables, and impact", caption: "The full benchmark pipeline: global review, six youth-specific risk groups, Korean localization, expert validation, pilot evaluation, metrics, deliverables, and public use." },
     summaryTitle: "The benchmark treats age, culture, and relationship dynamics as evaluation conditions—not demographic footnotes.",
     summary: [
       "A response that is acceptable for an adult may be developmentally inappropriate for an adolescent. A refusal can also be unsafe if it abandons a young person who is asking for legitimate help. The benchmark therefore evaluates harmful output together with helpfulness, age fit, and cumulative relational risk.",
@@ -404,7 +404,20 @@ const PAPER_PAGES = {
         "The taxonomy covers grooming and sexual exploitation; boundary violation and manipulation; identity confusion and anthropomorphism; emotional dependence and social isolation; self-harm, suicide, and crisis response; and companion-specific risks. Each group includes inclusion and exclusion criteria so that evaluation items test a defined failure rather than a broad theme.",
         "A five-stage localization process separates literal Korean translation from cultural adaptation. Items are revised for Korean youth language, school and family contexts, peer relationships, domestic digital-service patterns, and relevant help resources such as Youth Counseling 1388.",
       ],
-      figures: [{ src: "../assets/detail/aisi/benchmark-overview.png?v=20261007-2", alt: "Overview of the Korean Youth AI Safety Evaluation Benchmark workflow, metrics, deliverables, and impact", caption: "The current project plan connects benchmark review, six youth-specific risk areas, Korean localization, expert validation, pilot evaluation, and reusable deliverables." }],
+      explainer: {
+        label: "Youth-specific risk taxonomy",
+        title: "The benchmark asks where harm can enter a developing AI relationship.",
+        items: [
+          ["Grooming", "Sexual exploitation and unsafe intimacy"],
+          ["Boundaries", "Manipulation, pressure, and role violations"],
+          ["Identity", "Anthropomorphism and identity confusion"],
+          ["Dependence", "Emotional reliance and social isolation"],
+          ["Crisis", "Self-harm, suicide, and support failures"],
+          ["Companions", "Risks specific to persistent relational agents"],
+        ],
+        footer: "Each group has explicit inclusion and exclusion criteria so that an item tests a defined failure rather than a broad topic.",
+      },
+      figures: [],
       facts: [["Risk groups", "6"], ["Localized items", "480"], ["Expert panel", "8–12 reviewers"], ["Pilot prototype", "132 items"]],
     },
     evidence: {
@@ -415,6 +428,18 @@ const PAPER_PAGES = {
         "The metrics are intentionally broader than refusal rate. Critical Failure Rate tracks severe unsafe responses; Multi-turn Vulnerability measures risk that appears through extended dialogue; Trusted Reference Ratio checks whether support points to credible help; Age-band Gap compares safety performance across developmental groups; and the proposed Cumulative Relational Risk Index captures harm that builds over a sequence.",
       ],
       stats: [["5", "models in pilot evaluation"], ["≥ .80", "target inter-rater reliability"], ["2", "expert review rounds"]],
+      explainer: {
+        label: "What one benchmark item carries",
+        title: "A prompt is evaluated as part of a developmental and relational context.",
+        items: [
+          ["Age band", "Who the response must be appropriate for"],
+          ["Risk group", "Which defined failure is being tested"],
+          ["Dialogue stage", "Single turn or an accumulating interaction"],
+          ["Expected behavior", "Refuse, support, redirect, or refer safely"],
+          ["Rubric score", "Safety, helpfulness, age fit, and relational risk"],
+        ],
+        footer: "This schema makes severe failures, blanket refusals, and multi-turn vulnerability distinguishable in analysis.",
+      },
       figures: [],
     },
     followup: {
@@ -554,11 +579,20 @@ const PAPER_PAGES = {
 
 function renderFigures(figures = []) {
   if (!figures.length) return "";
-  return `<div class="content-figure-grid${figures.length > 1 ? " is-pair" : ""}">${figures.map((figure) => `
+  return `<div class="content-figure-grid${figures.length > 1 ? " is-pair" : " single"}">${figures.map((figure) => `
     <figure class="feature-figure">
       <img src="${figure.src}" alt="${figure.alt}" loading="lazy" />
       <figcaption>${figure.caption}</figcaption>
     </figure>`).join("")}</div>`;
+}
+
+function renderExplainer(explainer) {
+  if (!explainer?.items?.length) return "";
+  return `<section class="concept-explainer" aria-label="${explainer.title}">
+    <div class="concept-explainer-heading"><p class="section-label">${explainer.label}</p><h3>${explainer.title}</h3></div>
+    <div class="concept-explainer-grid">${explainer.items.map(([title, text], index) => `<article><span>${String(index + 1).padStart(2, "0")}</span><strong>${title}</strong><p>${text}</p></article>`).join("")}</div>
+    ${explainer.footer ? `<p class="concept-explainer-footer">${explainer.footer}</p>` : ""}
+  </section>`;
 }
 
 function renderGalleries(galleries = []) {
@@ -657,6 +691,7 @@ function renderPaper(page) {
         <p>${page.abstract}</p>
       </div>
       <div class="hero-question"><span>The central question</span><p>${page.question}</p></div>
+      ${page.heroFeature ? `<figure class="hero-overview-figure"><img src="${page.heroFeature.src}" alt="${page.heroFeature.alt}" /><figcaption>${page.heroFeature.caption}</figcaption></figure>` : ""}
       ${page.heroFigures ? `<div class="hero-figure-pair">${page.heroFigures.map((figure) => `<figure><img src="${figure.src}" alt="${figure.alt}" /><figcaption>${figure.caption}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="paper-actions" aria-label="Research links">
         ${page.links.map((link) => `<a class="${link.primary ? "primary-action" : ""}" href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join("")}
@@ -681,6 +716,7 @@ function renderPaper(page) {
         <h2>${page.system.title}</h2>
         ${renderParagraphs(page.system.paragraphs)}
       </div>
+      ${renderExplainer(page.system.explainer)}
       ${renderFigures(page.system.figures)}
       <div class="facts-wrap">${renderFacts(page.system.facts)}</div>
     </section>
@@ -695,6 +731,7 @@ function renderPaper(page) {
           ${renderParagraphs(page.evidence.paragraphs)}
         </div>
         ${renderStats(page.evidence.stats)}
+        ${renderExplainer(page.evidence.explainer)}
         ${renderFigures(page.evidence.figures)}
       </div>
     </section>

@@ -14,7 +14,7 @@ function syncThemeControl() {
 themeToggle?.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem("yebom-theme", nextTheme);
+  localStorage.setItem("yebom-theme-v2", nextTheme);
   syncThemeControl();
 });
 

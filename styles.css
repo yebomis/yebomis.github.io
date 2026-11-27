@@ -1815,6 +1815,24 @@ html[data-theme="dark"] .pub-copy .paper-link{border-color:#64708a;color:#f4f7fc
 .case-role-body { max-width: 700px; margin: 0; color: var(--text); font-size: 0.9rem; line-height: 1.58; }
 .case-role-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .case-role-tags span { border-color: rgba(11, 25, 56, 0.24); background: rgba(255, 255, 255, 0.68); }
+.case-framework {
+  margin: 28px 0 12px;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #f6f8fc;
+}
+.case-framework-heading { max-width: 780px; margin-bottom: 24px; }
+.case-framework-heading h3 { margin-bottom: 9px; }
+.case-framework-heading > p:not(.case-kicker) { margin: 0; color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+.case-framework-stages { display: grid; grid-template-columns: repeat(var(--framework-columns, 5), minmax(0, 1fr)); gap: 10px; }
+.case-framework-stages:has(article:nth-child(3):last-child) { --framework-columns: 3; }
+.case-framework-stages article { position: relative; min-width: 0; min-height: 190px; padding: 22px 18px; border: 1px solid #cbd3e1; border-radius: 18px; background: var(--white); }
+.case-framework-stages article:not(:last-child)::after { position: absolute; z-index: 2; top: 50%; right: -9px; width: 18px; height: 18px; border-radius: 50%; color: var(--navy); background: var(--yellow); content: "›"; font-size: 18px; font-weight: 800; line-height: 16px; text-align: center; transform: translateY(-50%); }
+.case-framework-index { display: block; margin-bottom: 28px; color: #8d7100; font-size: 0.62rem; font-weight: 850; letter-spacing: 0.1em; }
+.case-framework-stages strong { display: block; margin-bottom: 10px; color: var(--navy); font-size: 0.9rem; line-height: 1.25; }
+.case-framework-stages p { margin: 0; color: var(--text); font-size: 0.72rem; line-height: 1.48; }
+.case-framework-footer { margin: 14px 0 0; padding: 13px 16px; border-left: 4px solid var(--yellow); color: var(--text); background: var(--white); font-size: 0.76rem; font-weight: 650; line-height: 1.5; }
 .case-study-chapters { margin-top: 70px; }
 .case-chapter {
   display: grid;
@@ -2090,6 +2108,27 @@ html[data-theme="dark"] .case-study-overview {
 
 html[data-theme="dark"] .technical-clusters article,
 html[data-theme="dark"] .technical-clusters article:nth-child(3) { border-color: #2d3850; }
+html[data-theme="dark"] .technical-clusters { background: #111a2c; }
+html[data-theme="dark"] .technical-clusters article { background: #111a2c; }
+html[data-theme="dark"] .technical-clusters article > span { color: #c3ccdc; }
+html[data-theme="dark"] .technical-clusters p { color: #d8deea; }
+html[data-theme="dark"] .technical-tag { border-color: #53607a; color: #eef2fa; background: #0d1526; }
+html[data-theme="dark"] .detail-dialog h2,
+html[data-theme="dark"] .case-study-overview-heading h3,
+html[data-theme="dark"] .research-map-heading h3 { color: #f3f6fc; }
+html[data-theme="dark"] .case-study-meta span { border-color: #53607a; color: #eef2fa; background: #111a2c; }
+html[data-theme="dark"] .case-framework { border-color: #2d3850; background: #111a2c; }
+html[data-theme="dark"] .case-framework-heading h3 { color: #f3f6fc; }
+html[data-theme="dark"] .case-framework-heading > p:not(.case-kicker) { color: #d8deea; }
+html[data-theme="dark"] .case-framework-stages article { border-color: #53607a; background: #0d1526; }
+html[data-theme="dark"] .case-framework-stages strong { color: #f3f6fc; }
+html[data-theme="dark"] .case-framework-stages p,
+html[data-theme="dark"] .case-framework-footer { color: #d8deea; }
+html[data-theme="dark"] .case-framework-footer { background: #0d1526; }
+html[data-theme="dark"] .case-study-role h3,
+html[data-theme="dark"] .research-role h3,
+html[data-theme="dark"] .case-study-role .case-role-body,
+html[data-theme="dark"] .research-role p:not(.case-kicker) { color: var(--navy); }
 html[data-theme="dark"] .technical-clusters button,
 html[data-theme="dark"] .detail-close,
 html[data-theme="dark"] .detail-extra-links a,
@@ -2134,6 +2173,9 @@ html[data-theme="dark"] .site-footer { border-top: 1px solid #28334a; }
   }
   .case-map-step { flex: 0 0 190px; scroll-snap-align: start; }
   .case-study-role { grid-template-columns: 1fr; }
+  .case-framework-stages { grid-template-columns: 1fr; }
+  .case-framework-stages article { min-height: 0; }
+  .case-framework-stages article:not(:last-child)::after { top: auto; right: 50%; bottom: -9px; transform: translateX(50%) rotate(90deg); }
   .case-role-tags { justify-content: flex-start; }
   .case-chapter { gap: 30px; }
   .research-node-map { display: flex; padding-bottom: 8px; overflow-x: auto; scroll-snap-type: x proximity; }

@@ -371,6 +371,19 @@ window.projectDetails = {
         { label: "Cognition", title: "Measure curiosity, attention, and agency" },
         { label: "Direction", title: "Build accountable proactive systems" },
       ],
+      overviewVisual: {
+        kicker: "Always-on intervention loop",
+        title: "A proactive suggestion is a sequence of design decisions—not a single model output.",
+        description: "The system must decide what it can sense, whether the moment warrants intervention, and how to return control after offering a prompt.",
+        stages: [
+          { title: "Sense context", body: "Read the immediate environment and the user-defined profile boundary." },
+          { title: "Judge the moment", body: "Estimate relevance, timing, privacy cost, and interruption risk." },
+          { title: "Offer an opening", body: "Generate a question, analogy, or next direction rather than a finished answer." },
+          { title: "Return the choice", body: "Let the person accept, redirect, defer, or reject the intervention." },
+          { title: "Measure cognition", body: "Evaluate curiosity, exploration, agency, trust, and idea development." },
+        ],
+        footer: "Human choice feeds back into future intervention policy; usefulness is evaluated together with autonomy.",
+      },
       role: {
         title: "I connect the system’s proactive behavior to the human cognitive process it is meant to support.",
         body: "My contribution spans creative-AI interaction, profile and context design, prompt-generation engineering, experiment planning, and the interpretation of psychological outcomes. I am especially interested in when a system can open a productive line of thought without deciding that line for the user.",
@@ -458,6 +471,17 @@ window.projectDetails = {
         { label: "Verify", title: "Check evidence and repair only what failed" },
         { label: "Improve", title: "Version shared rules through reviewed feedback" },
       ],
+      overviewVisual: {
+        kicker: "Three-module framework",
+        title: "SSF turns one photographed object into a grounded, age-adjusted story event.",
+        description: "Each module has a different responsibility, making the generation process easier to inspect and repair.",
+        stages: [
+          { title: "Semantic Object Interpreter", body: "Separates observed traits from likely functions and asks for confirmation when recognition is uncertain." },
+          { title: "Narrative Prompt Architect", body: "Builds a safe problem that the confirmed objects can plausibly help resolve." },
+          { title: "Developmental Language Adapter", body: "Adjusts vocabulary, sentence structure, participating objects, and solution steps to the selected level." },
+        ],
+        footer: "A separate evidence check then traces every object action to its source and repairs only the pages that fail.",
+      },
       role: {
         title: "I work across the conceptual and technical layers of developmental storytelling.",
         body: "My contribution connects object ontology, age-adaptive language, narrative constraints, prototype behavior, and evaluation logic so that a child-facing story is not only fluent but traceable to the objects and rules that shaped it.",

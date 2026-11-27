@@ -11,12 +11,11 @@
     />
     <script>
       (() => {
-        const savedTheme = localStorage.getItem("yebom-theme");
-        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = savedTheme || preferredTheme;
+        const savedTheme = localStorage.getItem("yebom-theme-v2");
+        document.documentElement.dataset.theme = savedTheme || "light";
       })();
     </script>
-    <link rel="stylesheet" href="research-page.css?v=20261015-2" />
+    <link rel="stylesheet" href="research-page.css?v=20261127-3" />
     <style>
       .feature-figure img,
       .side-figure img,
@@ -270,6 +269,6 @@
       <span>Yebom Choi</span>
       <a href="mailto:yebom618@g.skku.edu">yebom618@g.skku.edu</a>
     </footer>
-    <script src="research-page.js?v=20261004-1"></script>
+    <script src="research-page.js?v=20261127-3"></script>
   </body>
 </html>

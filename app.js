@@ -14,7 +14,7 @@ function syncThemeControl() {
 themeToggle?.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem("yebom-theme", nextTheme);
+  localStorage.setItem("yebom-theme-v2", nextTheme);
   syncThemeControl();
 });
 
@@ -512,6 +512,30 @@ function renderCaseStudy(caseStudy) {
     map.append(button);
   });
   overview.append(map);
+
+  if (caseStudy.overviewVisual) {
+    const framework = document.createElement("section");
+    framework.className = "case-framework";
+    const frameworkHeading = document.createElement("div");
+    frameworkHeading.className = "case-framework-heading";
+    appendText("p", "case-kicker", caseStudy.overviewVisual.kicker, frameworkHeading);
+    appendText("h3", "", caseStudy.overviewVisual.title, frameworkHeading);
+    if (caseStudy.overviewVisual.description) appendText("p", "", caseStudy.overviewVisual.description, frameworkHeading);
+    framework.append(frameworkHeading);
+
+    const stages = document.createElement("div");
+    stages.className = "case-framework-stages";
+    caseStudy.overviewVisual.stages.forEach((stage, index) => {
+      const item = document.createElement("article");
+      appendText("span", "case-framework-index", String(index + 1).padStart(2, "0"), item);
+      appendText("strong", "", stage.title, item);
+      appendText("p", "", stage.body, item);
+      stages.append(item);
+    });
+    framework.append(stages);
+    if (caseStudy.overviewVisual.footer) appendText("p", "case-framework-footer", caseStudy.overviewVisual.footer, framework);
+    overview.append(framework);
+  }
 
   const role = document.createElement("aside");
   role.className = "case-study-role";
