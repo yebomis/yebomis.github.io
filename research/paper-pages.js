@@ -294,7 +294,7 @@ const PAPER_PAGES = {
       { label: "Visit Phodong ↗", url: "https://phodong-41b73.web.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio", primary: true },
       { label: "Read paper ↗", url: "https://www.dbpia.co.kr/journal/voisDetail?voisId=VOIS00810329" },
       { label: "News feature ↗", url: "https://www.spressnews.com/news/articleView.html?idxno=139091" },
-      { label: "Download on App Store ↗", url: "https://apps.apple.com/kr/app/phodong/id6768927655" },
+      { label: "Download on App Store ↗", url: "https://apps.apple.com/kr/app/%ED%8F%AC%EB%8F%99-%EC%9A%B0%EB%A6%AC-%EC%95%84%EC%9D%B4-%ED%8F%AC%ED%86%A0-%EB%8F%99%ED%99%94/id6820406194" },
     ],
     summaryTitle: "Phodong carries one idea from a technical framework to a product, field program, and growing venture.",
     summary: [
@@ -337,6 +337,20 @@ const PAPER_PAGES = {
       additions: [["Research", "HCI Korea publication + Excellence Award"], ["Product", "Character IP · app · web"], ["Education", "Workshops + community programs"], ["Venture", "Crowdfunding · U300 · beta testing"]],
       figures: [],
       galleries: [
+        {
+          label: "Phodong App UI",
+          title: "From discovering an object to listening to a story",
+          items: [
+            { src: "../assets/detail/phodong/app-ui-01-home.jpg", alt: "Phodong app home screen with a daily mission and saved stories", caption: "The home screen organizes daily missions, saved stories, and creation tools around the Phodong character IP." },
+            { src: "../assets/detail/phodong/app-ui-02-world.jpg", alt: "Phodong story world map showing progress through a dinosaur adventure", caption: "The world map turns story creation into an ongoing experience with visible progress and new materials to discover." },
+            { src: "../assets/detail/phodong/app-ui-03-capture.jpg", alt: "Phodong camera interface guiding a child to photograph story materials", caption: "A camera-guided mission helps children photograph contrasting everyday objects as potential story materials." },
+            { src: "../assets/detail/phodong/app-ui-04-materials.jpg", alt: "Phodong review screen for photographed objects and their descriptions", caption: "The child reviews photographed objects and their grounded descriptions before using them in a story." },
+            { src: "../assets/detail/phodong/app-ui-05-characters.jpg", alt: "Phodong character discovery screen generated from photographed objects", caption: "Recognized objects become named characters with observable traits and possible narrative roles." },
+            { src: "../assets/detail/phodong/app-ui-06-settings.jpg", alt: "Phodong story screen showing protagonist, situation, genre, lesson, mood, and language", caption: "The story overview keeps the selected protagonist, situation, genre, lesson, mood, and language visible." },
+            { src: "../assets/detail/phodong/app-ui-07-story.jpg", alt: "Phodong generated story overview and listening interface", caption: "The generated story returns as a reviewable narrative with its source settings and playback controls." },
+            { src: "../assets/detail/phodong/app-ui-08-player.jpg", alt: "Phodong story player with observation and reflection prompts", caption: "Before and during listening, prompt cards invite children to recall, observe, predict, and connect the story to their own experience." },
+          ],
+        },
         {
           label: "Education and field use",
           title: "Children and caregivers use familiar objects as material for AI storytelling",
