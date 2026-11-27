@@ -713,6 +713,20 @@ h1, h2, h3, p { margin-top: 0; }
   line-height: 1.58;
 }
 
+.field-keyword-list {
+  display: grid;
+  gap: 14px;
+}
+
+.field-keyword-list span {
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: clamp(1rem, 1.7vw, 1.28rem);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+
 .field-story-modes {
   display: flex;
   flex-wrap: wrap;
