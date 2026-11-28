@@ -2371,3 +2371,95 @@ html[data-theme="dark"] .site-footer { border-top: 1px solid #28334a; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Readability and interaction pass — semantic wrapping, full-card targets, dark contrast. */
+.bio-copy .bio-manifesto {
+  max-width: 940px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.manifesto-line { display: block; }
+
+.section-title h2,
+.featured-research-card h3,
+.publication-archive-heading h3,
+.publication-list h3,
+.visual-card h3,
+.project-group-heading h3,
+.technical-spine-intro h3,
+.technical-clusters h4,
+.detail-dialog h2,
+.case-study-overview h3,
+.case-chapter h3,
+.case-study-outcome h3,
+.research-node-copy h4 {
+  text-wrap: balance;
+}
+
+.bio-modes p,
+.featured-research-card span,
+.publication-list .pub-summary,
+.visual-card > div > p,
+.technical-clusters p,
+.case-chapter-copy > p,
+.research-node-copy > p {
+  text-wrap: pretty;
+}
+
+@media (min-width: 821px) {
+  .featured-research-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .featured-research-card { grid-column: span 2; }
+  .featured-research-card:nth-child(4) { grid-column: 2 / span 2; }
+  .featured-research-card:nth-child(5) { grid-column: 4 / span 2; }
+}
+
+[data-detail-card] { cursor: pointer !important; }
+[data-detail-card]:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+.publication-list article[data-detail-card]:focus-visible {
+  padding-left: 14px;
+  background: #fffaf0;
+}
+
+html[data-theme="dark"] .field-instruction,
+html[data-theme="dark"] .publication-group-title span,
+html[data-theme="dark"] .project-group-heading span,
+html[data-theme="dark"] .project-group-heading p,
+html[data-theme="dark"] .featured-research-card p,
+html[data-theme="dark"] .featured-research-card span,
+html[data-theme="dark"] .publication-archive-heading p,
+html[data-theme="dark"] .publication-archive-heading > span,
+html[data-theme="dark"] .publication-list p,
+html[data-theme="dark"] .card-meta,
+html[data-theme="dark"] .research-progress,
+html[data-theme="dark"] .research-panel-label > span:first-child,
+html[data-theme="dark"] .research-node-index,
+html[data-theme="dark"] .research-stats span,
+html[data-theme="dark"] .research-figures figcaption,
+html[data-theme="dark"] .case-kicker,
+html[data-theme="dark"] .case-map-number,
+html[data-theme="dark"] .case-gallery-caption,
+html[data-theme="dark"] .case-chapter figcaption {
+  color: #c6cfdf;
+}
+
+html[data-theme="dark"] .publication-list article[data-detail-card]:focus-visible {
+  background: #111a2c;
+}
+
+html[data-theme="dark"] .case-framework-index { color: var(--yellow); }
+
+@media (max-width: 820px) {
+  .featured-research-card,
+  .featured-research-card:nth-child(4),
+  .featured-research-card:nth-child(5) { grid-column: auto; }
+}
+
+@media (max-width: 680px) {
+  .manifesto-line { display: inline; }
+  .manifesto-line + .manifesto-line::before { content: " "; }
+  .bio-copy .bio-manifesto { text-wrap: pretty; }
+}

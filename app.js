@@ -939,6 +939,34 @@ document.querySelectorAll("[data-detail-card]").forEach((card) => {
   if (existingHint) existingHint.replaceWith(action);
   else card.querySelector(".pub-copy, :scope > div:last-child")?.append(action);
 
+  const openCardDetail = () => {
+    if (detail?.page) {
+      window.location.href = `${detail.page}${card.dataset.researchNode ? `#${card.dataset.researchNode}` : ""}`;
+      return;
+    }
+
+    openDetail(key, card.dataset.researchNode);
+    if (card.dataset.researchNode && !detailData[key]?.page) {
+      caseStudyContent
+        .querySelector(`[data-research-node="${card.dataset.researchNode}"]`)
+        ?.click();
+    }
+  };
+
+  card.tabIndex = 0;
+  card.setAttribute("role", "link");
+  card.setAttribute("aria-label", `Open details: ${title}`);
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a, button, input, select, textarea, summary")) return;
+    openCardDetail();
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (event.target !== card) return;
+    event.preventDefault();
+    openCardDetail();
+  });
+
 });
 
 document.addEventListener("click", (event) => {
