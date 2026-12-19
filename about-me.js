@@ -19,3 +19,7 @@ themeToggle?.addEventListener("click", () => {
 });
 
 syncThemeControl();
+
+document.querySelectorAll(".home-section-menu a").forEach((link) => {
+  link.addEventListener("click", () => link.closest("details")?.removeAttribute("open"));
+});
