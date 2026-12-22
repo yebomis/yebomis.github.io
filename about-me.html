@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <title>I Love — Yebom Choi</title>
-  <meta name="description" content="A personal scrapbook of the people, seasons, objects, and stories Yebom Choi loves beyond research." />
+  <meta name="description" content="An interactive crayon sketchbook of the people, seasons, objects, and stories Yebom Choi loves beyond research." />
   <link rel="canonical" href="https://yebomis.github.io/about-me.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="I Love — Yebom Choi" />
-  <meta property="og:description" content="A personal scrapbook of the people, seasons, objects, and stories Yebom Choi loves beyond research." />
+  <meta property="og:description" content="An interactive crayon sketchbook of the things Yebom loves beyond research." />
   <meta property="og:url" content="https://yebomis.github.io/about-me.html" />
-  <meta property="og:image" content="https://yebomis.github.io/assets/yebom-choi-profile-0390.jpg" />
+  <meta property="og:image" content="https://yebomis.github.io/assets/personal-sketchbook-crayon.webp" />
   <script>(()=>{const s=localStorage.getItem("yebom-theme-v3");document.documentElement.dataset.theme=s||"light";})();</script>
-  <link rel="stylesheet" href="vision-empty.css?v=20261222-1" />
+  <link rel="stylesheet" href="vision-empty.css?v=20261222-3" />
 </head>
 <body>
   <header class="site-header">
@@ -41,95 +41,60 @@
     </div>
   </header>
 
-  <main class="love-page" aria-label="Things Yebom loves beyond research">
-    <section class="love-hero">
-      <span class="hero-doodle hero-doodle-star" aria-hidden="true">✦</span>
-      <span class="hero-doodle hero-doodle-loop" aria-hidden="true"></span>
-      <p class="scrap-label">A little off-duty scrapbook</p>
-      <h1>I <span aria-label="love" class="love-heart">♥</span> <span class="scribble-blank">...</span></h1>
-      <p class="hero-note">A few things that keep me curious, playful, and grounded beyond research.</p>
-      <nav class="scrap-nav" aria-label="Browse this scrapbook">
-        <a href="#children">learning with children</a>
-        <a href="#christmas">making Christmas</a>
-        <a href="#lego">building with LEGO</a>
-        <a href="#books">reading &amp; reflecting</a>
-      </nav>
+  <main class="love-page">
+    <section class="sketchbook-intro">
+      <p>A little off-duty scrapbook</p>
+      <h1>I <span aria-label="love">♥</span> <em>...</em></h1>
+      <div class="intro-note"><strong>Hover over a drawing.</strong><small>On mobile, tap one to open it.</small></div>
     </section>
 
-    <div class="scrapbook">
-      <section class="love-chapter chapter-children" id="children">
-        <div class="chapter-copy">
-          <p class="chapter-kicker">I <span aria-hidden="true">♥</span> learning with children</p>
-          <h2>Small questions.<br />Big imagination.</h2>
-          <p>Children turn ordinary moments into questions, stories, and play. Teaching young children—and later designing with them—made me love the process of noticing what adults often overlook.</p>
-          <div class="hand-note note-yellow">Sunday school teacher<br />story time · play · small discoveries</div>
-        </div>
-        <div class="chapter-collage children-collage" aria-label="Moments learning with children">
-          <figure class="polaroid polaroid-tall"><img src="assets/personal-children-festival.jpg" alt="Yebom at the Seoul Early Childhood Book Festival" /><figcaption>meeting young storytellers in the field</figcaption></figure>
-          <div class="doodle-card doodle-sun" aria-hidden="true"><span>☀</span><small>look closer!</small></div>
-          <div class="paper-scrap" aria-hidden="true"><strong>tiny<br />teachers</strong><span>✿</span></div>
-        </div>
-      </section>
+    <section class="sketchbook-stage" aria-label="Interactive scrapbook of four things Yebom loves" data-active-love="">
+      <div class="sketchbook-canvas">
+        <img class="sketchbook-art" src="assets/personal-sketchbook-crayon.webp" alt="An open sketchbook with childlike crayon drawings of learning with children, Christmas, building blocks, and books" />
 
-      <div class="crayon-divider" aria-hidden="true"><span></span><i>★</i><span></span></div>
+        <button class="sketch-hotspot hotspot-children" type="button" data-love="children" aria-controls="reveal-children" aria-expanded="false">
+          <span>I <b>♥</b> learning with children</span>
+        </button>
+        <button class="sketch-hotspot hotspot-christmas" type="button" data-love="christmas" aria-controls="reveal-christmas" aria-expanded="false">
+          <span>I <b>♥</b> making Christmas</span>
+        </button>
+        <button class="sketch-hotspot hotspot-lego" type="button" data-love="lego" aria-controls="reveal-lego" aria-expanded="false">
+          <span>I <b>♥</b> building with LEGO</span>
+        </button>
+        <button class="sketch-hotspot hotspot-books" type="button" data-love="books" aria-controls="reveal-books" aria-expanded="false">
+          <span>I <b>♥</b> reading &amp; reflecting</span>
+        </button>
+      </div>
 
-      <section class="love-chapter chapter-christmas" id="christmas">
-        <div class="chapter-copy">
-          <p class="chapter-kicker">I <span aria-hidden="true">♥</span> making Christmas</p>
-          <h2>The best season<br />is made together.</h2>
-          <p>I love the part of Christmas that happens before the curtain rises: rehearsals, music, props, costumes, and many people slowly turning an idea into a shared celebration.</p>
-          <div class="hand-note note-blue">writing · directing · rehearsing<br />and cheering from backstage</div>
-        </div>
-        <div class="chapter-collage stage-collage" aria-label="Stage-making moments">
-          <figure class="polaroid stage-one"><img src="assets/personal-stage-1.jpg" alt="A playful scene from a church theater production" /><figcaption>stories becoming scenes</figcaption></figure>
-          <figure class="polaroid stage-two"><img src="assets/personal-stage-2.jpg" alt="Performers preparing together during a church theater production" /><figcaption>making it together</figcaption></figure>
-          <figure class="polaroid stage-three"><img src="assets/personal-stage-3.jpg" alt="Cast greeting the audience at the end of a church theater production" /><figcaption>the final bow</figcaption></figure>
-        </div>
-      </section>
+      <article class="sketch-reveal reveal-children" id="reveal-children" data-love-panel="children" aria-hidden="true">
+        <div class="reveal-photo single-photo"><img src="assets/personal-children-festival.jpg" alt="Yebom at the Seoul Early Childhood Book Festival" /></div>
+        <div class="reveal-copy"><p class="reveal-kicker">Small questions, big imagination</p><h2>Learning with children</h2><p>Children turn ordinary moments into questions, stories, and play. Teaching young children—and later designing with them—taught me to notice what adults often overlook.</p><small>Sunday school · story time · small discoveries</small></div>
+        <button class="reveal-close" type="button" aria-label="Close learning with children card">×</button>
+      </article>
 
-      <div class="crayon-divider" aria-hidden="true"><span></span><i>●</i><span></span></div>
+      <article class="sketch-reveal reveal-christmas" id="reveal-christmas" data-love-panel="christmas" aria-hidden="true">
+        <div class="reveal-photo photo-strip"><img src="assets/personal-stage-1.jpg" alt="A playful scene from a church theater production" /><img src="assets/personal-stage-2.jpg" alt="Performers preparing together" /><img src="assets/personal-stage-3.jpg" alt="The cast taking a final bow" /></div>
+        <div class="reveal-copy"><p class="reveal-kicker">The best season is made together</p><h2>Making Christmas</h2><p>I love the part before the curtain rises: rehearsals, music, props, costumes, and many people slowly turning an idea into a shared celebration.</p><small>Writing · directing · rehearsing · backstage cheering</small></div>
+        <button class="reveal-close" type="button" aria-label="Close making Christmas card">×</button>
+      </article>
 
-      <section class="love-chapter chapter-lego" id="lego">
-        <div class="chapter-copy">
-          <p class="chapter-kicker">I <span aria-hidden="true">♥</span> building with LEGO</p>
-          <h2>Piece by piece,<br />a world appears.</h2>
-          <p>LEGO is where I build without needing a research question. I enjoy the tiny decisions—shape, balance, rhythm, surprise—that slowly turn loose pieces into a world with its own logic.</p>
-          <div class="hand-note note-pink">No instructions sometimes.<br />Many revisions always.</div>
-        </div>
-        <div class="lego-board" aria-label="A hand-drawn LEGO-inspired composition">
-          <span class="brick brick-yellow"></span><span class="brick brick-blue"></span><span class="brick brick-red"></span><span class="brick brick-green"></span><span class="brick brick-white"></span>
-          <div class="lego-caption"><strong>build · break · rebuild</strong><small>my LEGO creations will join this shelf</small></div>
-          <span class="lego-pencil" aria-hidden="true"></span>
-        </div>
-      </section>
+      <article class="sketch-reveal reveal-lego" id="reveal-lego" data-love-panel="lego" aria-hidden="true">
+        <div class="reveal-placeholder lego-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="reveal-copy"><p class="reveal-kicker">Build, break, rebuild</p><h2>Building with LEGO</h2><p>LEGO is where I build without needing a research question. Shape, balance, rhythm, and surprise slowly turn loose pieces into a world with its own logic.</p><small>My LEGO creations will join this page next.</small></div>
+        <button class="reveal-close" type="button" aria-label="Close building with LEGO card">×</button>
+      </article>
 
-      <div class="crayon-divider" aria-hidden="true"><span></span><i>✶</i><span></span></div>
+      <article class="sketch-reveal reveal-books" id="reveal-books" data-love-panel="books" aria-hidden="true">
+        <div class="reveal-placeholder book-placeholder" aria-hidden="true"><span></span><span></span><span></span><i>♥</i></div>
+        <div class="reveal-copy"><p class="reveal-kicker">Books I finish, questions I keep</p><h2>Reading &amp; reflecting</h2><p>I read to borrow other ways of seeing. Writing afterward helps me hold onto the sentences that changed my mind and the questions that stayed open.</p><small>Reading notes and review links are coming soon.</small></div>
+        <button class="reveal-close" type="button" aria-label="Close reading and reflecting card">×</button>
+      </article>
+    </section>
 
-      <section class="love-chapter chapter-books" id="books">
-        <div class="chapter-copy">
-          <p class="chapter-kicker">I <span aria-hidden="true">♥</span> reading &amp; reflecting</p>
-          <h2>Books I finish.<br />Questions I keep.</h2>
-          <p>I read to borrow other ways of seeing. Writing after a book helps me hold onto the sentences that changed my mind—and the questions that stayed open after the last page.</p>
-          <p class="reviews-coming">Reading notes and review links are coming to this shelf.</p>
-        </div>
-        <div class="book-desk" aria-label="A sketched reading desk">
-          <div class="book-stack" aria-hidden="true"><span class="book book-one"></span><span class="book book-two"></span><span class="book book-three"></span><span class="book book-four"></span></div>
-          <div class="review-paper"><span class="paper-tape"></span><p>things I underline</p><p>questions I keep</p><p>ideas worth returning to</p><i aria-hidden="true">♥</i></div>
-          <span class="coffee-ring" aria-hidden="true"></span>
-        </div>
-      </section>
-
-      <section class="scrapbook-ending">
-        <span aria-hidden="true">✦</span>
-        <p>This page will keep growing—like a real scrapbook should.</p>
-        <a href="index.html#about">Back to my research</a>
-      </section>
-    </div>
+    <p class="sketchbook-footnote">Four little windows into what keeps me curious, playful, and grounded.</p>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner"><a href="mailto:yebom618@g.skku.edu">yebom618@g.skku.edu</a><span>Seoul, South Korea</span><span>© 2026 Yebom Choi</span></div>
-  </footer>
-  <script src="about-me.js?v=20261222-1"></script>
+  <footer class="site-footer"><div class="footer-inner"><a href="mailto:yebom618@g.skku.edu">yebom618@g.skku.edu</a><span>Seoul, South Korea</span><span>© 2026 Yebom Choi</span></div></footer>
+  <script src="about-me.js?v=20261222-3"></script>
 </body>
 </html>
