@@ -129,7 +129,7 @@ h1, h2, h3, p { margin-top: 0; }
   text-underline-offset: 6px;
 }
 
-/* Two-level site navigation: Home holds section links; Vision is a peer page. */
+/* Two-level site navigation: Home holds section links; the personal scrapbook is a peer page. */
 .primary-switch {
   display: flex;
   align-items: center;
@@ -163,6 +163,9 @@ h1, h2, h3, p { margin-top: 0; }
   color: var(--white);
   background: var(--navy);
 }
+
+.nav-heart { color: #d8aa00; font-size: 1.05em; }
+html[data-theme="dark"] .nav-heart { color: var(--yellow); }
 
 .primary-tab:hover,
 .primary-tab:focus-visible,
