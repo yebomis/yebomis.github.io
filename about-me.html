@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <title>I Love — Yebom Choi</title>
-  <meta name="description" content="An interactive crayon sketchbook of the people, seasons, objects, and stories Yebom Choi loves beyond research." />
+  <meta name="description" content="One interactive crayon sketchbook scene connecting the people, seasons, objects, and stories Yebom Choi loves beyond research." />
   <link rel="canonical" href="https://yebomis.github.io/about-me.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://yebomis.github.io/about-me.html" />
   <meta property="og:image" content="https://yebomis.github.io/assets/personal-sketchbook-crayon.webp" />
   <script>(()=>{const s=localStorage.getItem("yebom-theme-v3");document.documentElement.dataset.theme=s||"light";})();</script>
-  <link rel="stylesheet" href="vision-empty.css?v=20261222-3" />
+  <link rel="stylesheet" href="vision-empty.css?v=20261222-4" />
 </head>
 <body>
   <header class="site-header">
@@ -42,27 +42,27 @@
   </header>
 
   <main class="love-page">
-    <section class="sketchbook-intro">
-      <p>A little off-duty scrapbook</p>
-      <h1>I <span aria-label="love">♥</span> <em>...</em></h1>
-      <div class="intro-note"><strong>Hover over a drawing.</strong><small>On mobile, tap one to open it.</small></div>
-    </section>
-
     <section class="sketchbook-stage" aria-label="Interactive scrapbook of four things Yebom loves" data-active-love="">
       <div class="sketchbook-canvas">
-        <img class="sketchbook-art" src="assets/personal-sketchbook-crayon.webp" alt="An open sketchbook with childlike crayon drawings of learning with children, Christmas, building blocks, and books" />
+        <img class="sketchbook-art" src="assets/personal-sketchbook-crayon.webp" alt="A childlike crayon scene where children read together beside a Christmas tree and imagine a balloon-carried toy-brick house" />
+
+        <div class="sketchbook-title">
+          <p>A little off-duty scrapbook</p>
+          <h1>I <span aria-label="love">♥</span> <em>...</em></h1>
+          <small><strong>Hover over a drawing.</strong> Tap on mobile.</small>
+        </div>
 
         <button class="sketch-hotspot hotspot-children" type="button" data-love="children" aria-controls="reveal-children" aria-expanded="false">
-          <span>I <b>♥</b> learning with children</span>
+          <span class="sr-only">Learning with children</span>
         </button>
         <button class="sketch-hotspot hotspot-christmas" type="button" data-love="christmas" aria-controls="reveal-christmas" aria-expanded="false">
-          <span>I <b>♥</b> making Christmas</span>
+          <span class="sr-only">Making Christmas</span>
         </button>
         <button class="sketch-hotspot hotspot-lego" type="button" data-love="lego" aria-controls="reveal-lego" aria-expanded="false">
-          <span>I <b>♥</b> building with LEGO</span>
+          <span class="sr-only">Building with LEGO</span>
         </button>
         <button class="sketch-hotspot hotspot-books" type="button" data-love="books" aria-controls="reveal-books" aria-expanded="false">
-          <span>I <b>♥</b> reading &amp; reflecting</span>
+          <span class="sr-only">Reading &amp; reflecting</span>
         </button>
       </div>
 
@@ -80,7 +80,7 @@
 
       <article class="sketch-reveal reveal-lego" id="reveal-lego" data-love-panel="lego" aria-hidden="true">
         <div class="reveal-placeholder lego-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="reveal-copy"><p class="reveal-kicker">Build, break, rebuild</p><h2>Building with LEGO</h2><p>LEGO is where I build without needing a research question. Shape, balance, rhythm, and surprise slowly turn loose pieces into a world with its own logic.</p><small>My LEGO creations will join this page next.</small></div>
+        <div class="reveal-copy"><p class="reveal-kicker">Build, break, rebuild</p><h2>Building with LEGO</h2><p>LEGO is where I build without needing a research question. One favorite is the balloon house from <em>Up</em>—a tiny, improbable home held aloft by color and imagination.</p><small>My LEGO creations will join this page next.</small></div>
         <button class="reveal-close" type="button" aria-label="Close building with LEGO card">×</button>
       </article>
 
@@ -91,10 +91,9 @@
       </article>
     </section>
 
-    <p class="sketchbook-footnote">Four little windows into what keeps me curious, playful, and grounded.</p>
   </main>
 
   <footer class="site-footer"><div class="footer-inner"><a href="mailto:yebom618@g.skku.edu">yebom618@g.skku.edu</a><span>Seoul, South Korea</span><span>© 2026 Yebom Choi</span></div></footer>
-  <script src="about-me.js?v=20261222-3"></script>
+  <script src="about-me.js?v=20261222-4"></script>
 </body>
 </html>
