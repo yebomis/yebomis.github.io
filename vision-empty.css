@@ -46,54 +46,53 @@ img { display: block; max-width: 100%; }
 
 .love-page { display: grid; min-height: calc(100vh - 70px); padding: 28px 24px 44px; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 25%, #f8f9fc 0, #edf0f5 72%); }
 .sketchbook-stage { position: relative; width: min(1320px, 100%); margin: 0 auto; isolation: isolate; }
-.sketchbook-canvas { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid rgba(11,25,56,.12); border-radius: 22px 34px 25px 29px; background: #fff; box-shadow: 0 30px 80px rgba(11,25,56,.2), 8px 10px 0 rgba(255,255,255,.75); transform: rotate(-.15deg); }
+.sketchbook-canvas { position: relative; aspect-ratio: 3 / 2; overflow: visible; border: 1px solid rgba(11,25,56,.12); border-radius: 22px 34px 25px 29px; background: #fff; box-shadow: 0 30px 80px rgba(11,25,56,.2), 8px 10px 0 rgba(255,255,255,.75); transform: rotate(-.15deg); }
 .sketchbook-art { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; transform: scale(1.01); }
+.sketchbook-spring { position: absolute; top: -18px; left: 7%; right: 7%; z-index: 12; display: flex; height: 48px; align-items: flex-start; justify-content: space-around; pointer-events: none; }
+.sketchbook-spring i { display: block; width: 13px; height: 42px; border: 4px solid #24324f; border-radius: 999px; background: transparent; box-shadow: inset 2px 0 rgba(255,255,255,.35), 2px 4px 4px rgba(11,25,56,.18); transform: rotate(6deg); }
+.sketch-highlight { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; opacity: 0; pointer-events: none; transform: scale(1.01); transition: opacity 150ms ease, filter 180ms ease, transform 180ms ease; }
+.highlight-children { clip-path: polygon(23% 43%, 61% 43%, 66% 81%, 27% 84%); transform-origin: 43% 64%; }
+.highlight-christmas { clip-path: polygon(2% 32%, 27% 32%, 29% 92%, 1% 93%); transform-origin: 15% 65%; }
+.highlight-lego { clip-path: polygon(61% 0, 100% 0, 100% 53%, 61% 53%); transform-origin: 80% 25%; }
+.highlight-books { clip-path: polygon(24% 58%, 63% 58%, 66% 95%, 24% 95%); transform-origin: 44% 76%; }
+.sketchbook-canvas:has(.hotspot-children:hover) .highlight-children,
+.sketchbook-canvas:has(.hotspot-children:focus-visible) .highlight-children,
+.sketchbook-canvas:has(.hotspot-children[aria-expanded="true"]) .highlight-children,
+.sketchbook-canvas:has(.hotspot-christmas:hover) .highlight-christmas,
+.sketchbook-canvas:has(.hotspot-christmas:focus-visible) .highlight-christmas,
+.sketchbook-canvas:has(.hotspot-christmas[aria-expanded="true"]) .highlight-christmas,
+.sketchbook-canvas:has(.hotspot-lego:hover) .highlight-lego,
+.sketchbook-canvas:has(.hotspot-lego:focus-visible) .highlight-lego,
+.sketchbook-canvas:has(.hotspot-lego[aria-expanded="true"]) .highlight-lego,
+.sketchbook-canvas:has(.hotspot-books:hover) .highlight-books,
+.sketchbook-canvas:has(.hotspot-books:focus-visible) .highlight-books,
+.sketchbook-canvas:has(.hotspot-books[aria-expanded="true"]) .highlight-books { opacity: 1; filter: saturate(1.45) contrast(1.08) drop-shadow(0 8px 6px rgba(245,202,59,.72)); transform: scale(1.025); }
 .sketchbook-title { position: absolute; top: 6%; left: 7%; z-index: 4; width: 29%; color: var(--navy); font-family: var(--hand); transform: rotate(-2deg); pointer-events: none; }
 .sketchbook-title > p { margin: 0 0 4px; color: #667089; font-size: clamp(.68rem, 1.2vw, 1rem); font-weight: 700; }
 .sketchbook-title h1 { margin: 0; font-size: clamp(2.65rem, 5.4vw, 5.6rem); font-weight: 700; line-height: .88; letter-spacing: -.06em; }
 .sketchbook-title h1 span { color: var(--yellow); -webkit-text-stroke: 1.5px var(--navy); }
 .sketchbook-title h1 em { display: inline-block; border-bottom: 4px solid #6f8fc9; font-style: normal; line-height: .68; }
-.sketchbook-title small { display: block; margin-top: 13px; color: #667089; font-size: clamp(.58rem, 1vw, .84rem); line-height: 1.35; }
-.sketchbook-title strong { color: var(--navy); }
-.sketch-hotspot { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 34px; color: var(--navy); background: transparent; cursor: pointer; }
-.sketch-hotspot::before { content: ""; position: absolute; inset: 5%; border: 4px dashed transparent; border-radius: 45% 55% 48% 52% / 50% 46% 54% 50%; transition: border-color 150ms ease, background 150ms ease, transform 150ms ease; }
-.sketch-hotspot:hover::before,
-.sketch-hotspot:focus-visible::before,
-.sketch-hotspot[aria-expanded="true"]::before { border-color: rgba(245,202,59,.95); background: rgba(245,202,59,.07); transform: rotate(-1.5deg); }
-.sketch-hotspot:focus-visible { outline: none; }
+.sketch-hotspot { position: absolute; z-index: 4; padding: 0; border: 0; border-radius: 34px; color: var(--navy); background: transparent; cursor: pointer; }
+.sketch-hotspot:focus-visible { outline: 3px solid rgba(36,50,79,.78); outline-offset: -5px; }
 .hotspot-children { top: 49%; left: 24%; width: 34%; height: 18%; }
 .hotspot-christmas { top: 35%; left: 3%; width: 21%; height: 56%; }
 .hotspot-lego { top: 1%; right: 2%; width: 43%; height: 54%; }
 .hotspot-books { right: 35%; bottom: 3%; width: 37%; height: 29%; }
 
-.sketch-reveal { position: absolute; top: 50%; left: 50%; z-index: 10; display: grid; grid-template-columns: minmax(160px, .78fr) minmax(220px, 1.22fr); width: min(620px, 62%); max-height: 78%; overflow: hidden; border: 2px solid var(--navy); border-radius: 18px 42px 22px 34px; color: var(--navy); background: #fff; box-shadow: 13px 15px 0 rgba(11,25,56,.16), 0 28px 70px rgba(11,25,56,.28); opacity: 0; pointer-events: none; transform: translate(-50%, -48%) rotate(-1deg) scale(.94); transition: opacity 150ms ease, transform 180ms ease; }
-.sketch-reveal::before { content: ""; position: absolute; top: -4px; left: 50%; z-index: 4; width: 92px; height: 27px; background: rgba(245,202,59,.78); transform: translateX(-50%) rotate(-4deg); }
-.sketch-reveal.is-active { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) rotate(-1deg) scale(1); }
-.reveal-photo { min-height: 280px; background: #eef1f6; }
-.single-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.photo-strip { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; padding: 4px; }
-.photo-strip img { width: 100%; height: 100%; object-fit: cover; }
-.photo-strip img:first-child { grid-row: 1 / 3; }
-.reveal-copy { align-self: center; padding: 34px 34px 30px; }
-.reveal-kicker { margin: 0 0 7px; color: #6b7486; font-family: var(--hand); font-size: .82rem; font-weight: 700; }
-.reveal-copy h2 { margin: 0 0 13px; font-family: var(--hand); font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1; letter-spacing: -.04em; }
-.reveal-copy > p:not(.reveal-kicker) { margin: 0; color: #35405a; font-size: .9rem; line-height: 1.62; }
-.reveal-copy small { display: inline-block; margin-top: 15px; padding-bottom: 2px; border-bottom: 3px solid var(--yellow); color: #5f687b; font-family: var(--hand); font-size: .78rem; font-weight: 700; }
-.reveal-close { position: absolute; top: 11px; right: 12px; z-index: 5; display: grid; width: 30px; height: 30px; padding: 0; place-items: center; border: 2px solid var(--navy); border-radius: 50%; color: var(--navy); background: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1; cursor: pointer; }
+.sketch-reveal { position: absolute; z-index: 10; width: min(320px, 29%); overflow: visible; border: 1.5px solid #24324f; border-radius: 15px 24px 17px 21px; color: #0b1938; background: rgba(255,255,255,.97); box-shadow: 6px 8px 0 rgba(11,25,56,.12), 0 16px 38px rgba(11,25,56,.2); opacity: 0; pointer-events: none; transform: translateY(8px) rotate(-1deg) scale(.97); transition: opacity 130ms ease, transform 160ms ease; }
+.sketch-reveal::before { content: ""; position: absolute; top: -8px; left: 50%; z-index: 4; width: 64px; height: 20px; background: rgba(245,202,59,.75); transform: translateX(-50%) rotate(-4deg); }
+.sketch-reveal.is-active { opacity: 1; pointer-events: auto; transform: translateY(0) rotate(-1deg) scale(1); }
+.reveal-children { top: 46%; right: 6%; }
+.reveal-christmas { top: 38%; left: 23%; }
+.reveal-lego { top: 10%; right: 45%; }
+.reveal-books { right: 4%; bottom: 18%; }
+.reveal-copy { padding: 24px 25px 21px; }
+.reveal-kicker { margin: 0 0 5px; color: #6b7486; font-family: var(--hand); font-size: .73rem; font-weight: 700; }
+.reveal-copy h2 { margin: 0 0 9px; font-family: var(--hand); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1; letter-spacing: -.035em; }
+.reveal-copy > p:not(.reveal-kicker) { margin: 0; color: #35405a; font-size: .78rem; line-height: 1.5; }
+.reveal-close { position: absolute; top: 7px; right: 8px; z-index: 5; display: grid; width: 23px; height: 23px; padding: 0; place-items: center; border: 1.5px solid #24324f; border-radius: 50%; color: #0b1938; background: #fff; font-size: .9rem; font-weight: 700; line-height: 1; cursor: pointer; }
 .reveal-close:hover,
 .reveal-close:focus-visible { background: var(--yellow); outline: none; }
-.reveal-placeholder { position: relative; min-height: 280px; overflow: hidden; background: #eaf0f8; }
-.lego-placeholder span { position: absolute; display: block; border: 3px solid var(--navy); border-radius: 7px; box-shadow: inset 0 -7px rgba(11,25,56,.12); }
-.lego-placeholder span:nth-child(1) { top: 20%; left: 17%; width: 92px; height: 58px; background: var(--yellow); transform: rotate(-8deg); }
-.lego-placeholder span:nth-child(2) { top: 32%; right: 14%; width: 74px; height: 91px; background: #79a0d7; transform: rotate(7deg); }
-.lego-placeholder span:nth-child(3) { bottom: 20%; left: 22%; width: 82px; height: 72px; background: #ec766f; transform: rotate(5deg); }
-.lego-placeholder span:nth-child(4) { right: 19%; bottom: 12%; width: 104px; height: 54px; background: #7ab48d; transform: rotate(-5deg); }
-.book-placeholder { background: #f7e4c8; }
-.book-placeholder span { position: absolute; left: 14%; display: block; height: 44px; border: 3px solid var(--navy); border-radius: 5px 13px 13px 5px; }
-.book-placeholder span:nth-child(1) { bottom: 20%; width: 70%; background: #6f8fc9; transform: rotate(-2deg); }
-.book-placeholder span:nth-child(2) { bottom: 36%; left: 22%; width: 64%; background: var(--yellow); transform: rotate(4deg); }
-.book-placeholder span:nth-child(3) { bottom: 52%; width: 67%; background: #ec766f; transform: rotate(-1deg); }
-.book-placeholder i { position: absolute; top: 18%; right: 17%; color: var(--yellow); font-size: 3.2rem; font-style: normal; -webkit-text-stroke: 1.5px var(--navy); transform: rotate(8deg); }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: .76rem; }
 .footer-inner { display: grid; grid-template-columns: 1fr auto auto; gap: 28px; padding-block: 20px; }
 .footer-inner a:hover,
@@ -118,9 +117,7 @@ html[data-theme="dark"] .theme-toggle:focus-visible { color: #0b1938; }
 html[data-theme="dark"] .sketchbook-canvas { box-shadow: 0 32px 80px rgba(0,0,0,.48); }
 html[data-theme="dark"] .love-page { background: radial-gradient(circle at 50% 25%, #152039 0, #080e1b 76%); }
 html[data-theme="dark"] .sketchbook-title { color: #0b1938; }
-html[data-theme="dark"] .sketchbook-title > p,
-html[data-theme="dark"] .sketchbook-title small { color: #667089; }
-html[data-theme="dark"] .sketchbook-title strong { color: #0b1938; }
+html[data-theme="dark"] .sketchbook-title > p { color: #667089; }
 html[data-theme="dark"] .sketchbook-title h1 span { -webkit-text-stroke-color: #0b1938; }
 html[data-theme="dark"] .sketch-hotspot { color: #0b1938; }
 html[data-theme="dark"] .sketch-reveal { border-color: #0b1938; color: #0b1938; background: #fff; }
@@ -138,34 +135,29 @@ html[data-theme="dark"] .sketch-reveal { border-color: #0b1938; color: #0b1938; 
   .sketchbook-stage { border-radius: 14px; }
   .sketchbook-canvas { aspect-ratio: 3 / 2; border-radius: 14px; }
   .sketchbook-art { border-radius: 14px; }
+  .sketchbook-spring { top: -9px; height: 29px; }
+  .sketchbook-spring i { width: 7px; height: 25px; border-width: 2.5px; }
   .sketchbook-title { top: 5%; left: 6%; width: 35%; }
   .sketchbook-title > p { display: none; }
   .sketchbook-title h1 { font-size: clamp(1.85rem, 10vw, 3.2rem); }
-  .sketchbook-title small { margin-top: 6px; font-size: clamp(.43rem, 2vw, .62rem); }
-  .sketchbook-title small strong { display: block; }
   .sketch-hotspot { border-radius: 18px; }
-  .sketch-hotspot::before { inset: 4%; border-width: 2px; }
-  .sketch-reveal { position: relative; top: auto; left: auto; display: none; grid-template-columns: 112px minmax(0,1fr); width: calc(100% - 18px); max-height: none; margin: 16px auto 0; border-radius: 14px 28px 17px 22px; box-shadow: 7px 8px 0 rgba(11,25,56,.14), 0 20px 44px rgba(11,25,56,.22); opacity: 1; transform: none; }
-  .sketch-reveal.is-active { display: grid; transform: none; }
+  .sketch-reveal { position: relative; top: auto; right: auto; bottom: auto; left: auto; display: none; width: calc(100% - 18px); margin: 14px auto 0; border-radius: 13px 22px 15px 19px; box-shadow: 5px 7px 0 rgba(11,25,56,.12), 0 17px 36px rgba(11,25,56,.18); opacity: 1; transform: none; }
+  .sketch-reveal.is-active { display: block; transform: none; }
   .sketch-reveal::before { width: 68px; height: 20px; }
-  .reveal-photo,
-  .reveal-placeholder { min-height: 220px; }
-  .reveal-copy { padding: 27px 24px 22px 18px; }
+  .reveal-copy { padding: 24px 34px 20px 20px; }
   .reveal-kicker { font-size: .67rem; }
   .reveal-copy h2 { font-size: 1.45rem; }
   .reveal-copy > p:not(.reveal-kicker) { font-size: .78rem; line-height: 1.5; }
-  .reveal-copy small { margin-top: 10px; font-size: .67rem; }
   .reveal-close { top: 7px; right: 8px; width: 26px; height: 26px; font-size: 1rem; }
   .footer-inner { grid-template-columns: 1fr; gap: 4px; padding-block: 18px; }
 }
 
 @media (max-width: 440px) {
-  .sketch-reveal { grid-template-columns: 96px minmax(0,1fr); }
-  .reveal-copy { padding-right: 18px; }
+  .reveal-copy { padding-right: 34px; }
   .reveal-copy > p:not(.reveal-kicker) { font-size: .72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sketch-hotspot::before,
+  .sketch-highlight,
   .sketch-reveal { transition: none; }
 }
